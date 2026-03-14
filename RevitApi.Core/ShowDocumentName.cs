@@ -1,7 +1,4 @@
 using Autodesk.Revit.Attributes;
-using Autodesk.Revit.DB;
-
-namespace UI;
 
 [Transaction(TransactionMode.Manual)]
 public class ShowDocumentName : ManagedExternalCommand
@@ -11,7 +8,7 @@ public class ShowDocumentName : ManagedExternalCommand
 		Add(ShowDocumentTitle);
 	}
 
-	private string ShowDocumentTitle()
+	public string ShowDocumentTitle()
 	{
 		var title = Doc?.Title ?? "No document";
 		System.Windows.MessageBox.Show(title);
